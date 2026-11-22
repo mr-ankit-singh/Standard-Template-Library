@@ -232,7 +232,7 @@ int main() {
 /*
 ┌── Syntax ─────────────────────────────────────────────────────────────────┐
 │  data()  and  c_str() ->  const char* p = s.c_str();
-│                           const char* p = s.data();      // same since C++11
+│                           const char* p = s.data();    // same since C++11
 │  ✔ Gives a C-string (ends with '\0')
 │  ✔ Needed for old C functions like printf, strlen, fopen
 └───────────────────────────────────────────────────────────────────────────┘

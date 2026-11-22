@@ -44,22 +44,17 @@
  * ║   2)  <cstring> FUNCTIONS                                                 ║
  * ╚═══════════════════════════════════════════════════════════════════════════╝
  *
- *   strlen(s)             ─► calculates the length of string.
- *   strcat(d, s)          ─► appends one string at the end of another.
- *   strncat(d, s, n)      ─► appends first n characters of a string at the end
- *                            of another.
- *   strcpy(d, s)          ─► copies a string into another.
- *   strncpy(d, s, n)      ─► copies first n characters of one string into
- *                            another.
- *   strcmp(a, b)          ─► compares two strings.
- *   strncmp(a, b, n)      ─► compares first n characters of two strings.
- *   strchr(s, c)          ─► finds first occurrence of a given character in a
- *                            string.
- *   strrchr(s, c)         ─► finds last occurrence of a given character in a
- *                            string.
- *   strstr(s, sub)        ─► finds first occurrence of a given string in
- *                            another string.
- *   strtok(s, delim)      ─► splits a string into tokens using delimiters.
+ *   strlen(s)        ─► calculates the length of string.
+ *   strcat(d, s)     ─► appends one string at the end of another.
+ *   strncat(d, s, n) ─► appends first n char of a string at the end of another
+ *   strcpy(d, s)     ─► copies a string into another.
+ *   strncpy(d, s, n) ─► copies first n characters of one string into another.
+ *   strcmp(a, b)     ─► compares two strings.
+ *   strncmp(a, b, n) ─► compares first n characters of two strings.
+ *   strchr(s, c)     ─► finds first occurrence of a given character in a string
+ *   strrchr(s, c)    ─► finds last occurrence of a given character in a string
+ *   strstr(s, sub)   ─► finds first occurrence of a given string in another string
+ *   strtok(s, delim) ─► splits a string into tokens using delimiters.
  *
  *  ✔ "Not found" → strchr / strrchr / strstr return nullptr
  *  ✔ (pointer - s) gives the INDEX of the found place

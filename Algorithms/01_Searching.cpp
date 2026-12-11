@@ -56,6 +56,35 @@
  *
  *        lower_bound(25) → index 4 (30)  → where 25 would be inserted
  *        lower_bound(99) → end()         → nothing is >= 99
+ *
+ *
+ * ╔═══════════════════════════════════════════════════════════════════════════╗
+ * ║   ITERATOR SE INDEX  :  it - nums.begin()                                 ║
+ * ╚═══════════════════════════════════════════════════════════════════════════╝
+ *
+ *  ✔ find / lower_bound / upper_bound → INDEX nahi, ITERATOR dete hain
+ *    Index chahiye? →  int idx = it - nums.begin();
+ *
+ *  ✔ Minus karne se index kyun milta hai?
+ *    Vector ke saare elements memory mein ek ke baad ek, LINE mein
+ *    rakhe hote hain. Iterator asal mein ek ADDRESS jaisa hota hai.
+ *
+ *        index →    0     1     2     3     4
+ *                ┌─────┬─────┬─────┬─────┬─────┐
+ *        nums    │ 10  │ 20  │ 30  │ 40  │ 50  │
+ *                └─────┴─────┴─────┴─────┴─────┘
+ *                   ▲                 ▲
+ *              nums.begin()           it       → 3 kadam = index 3
+ *
+ *        nums.begin()       → address 1000
+ *        it                 → address 1012    (har int 4 bytes ka)
+ *        it - nums.begin()  = (1012 - 1000) / 4 = 3
+ *
+ *  ✔ C++ ye bytes wali calculation khud kar leta hai → aapko seedha
+ *    ELEMENTS ki ginti milti hai, bytes nahi.
+ *  ✔ Upar wala "count of 20 → 4 - 1 = 3" bhi yahi minus hai
+ *  ✔ Yaad rakho: it - nums.begin() = "shuru se it tak kitne kadam" = index
+ *  ⚠ Nahi mila → it == nums.end() → pehle check karo, warna index = size
  */
 
 
@@ -101,6 +130,7 @@ int main() {
     return 0;
 }
 
+// NOTE -> boolalpha = bool ko 1/0 ki jagah true/false likh kar dikhao ✅
 
 /*
 ┌── Syntax ─────────────────────────────────────────────────────────────────┐
@@ -137,9 +167,9 @@ int main() {
     // first order that is still pending
     vector<Order> orders = {{101, "delivered"}, {102, "pending"},
                             {103, "pending"}};
-    auto o = find_if(orders.begin(), orders.end(),
+    auto order = find_if(orders.begin(), orders.end(),
                      [](const Order& x) { return x.status == "pending"; });
-    cout << "Next to ship: #" << o->id << endl;   // Next to ship: #102
+    cout << "Next to ship: #" << order->id << endl;   // Next to ship: #102
 
     return 0;
 }
